@@ -18,8 +18,8 @@ HTTP 先 `POST /session` 取得短期令牌，然后将 JSON 发送给 `POST /co
 
 ## 业务操作
 
-- 三角色均可用 `node-record`、`branch-nodes`、`visible-widths`、`node-cadence`、`display-sizes`、`label-record`、`aisle-labels`、`exact-aisle`、`title-prefix`、`fragment-record`、`label-phrases`、`term-collisions`、`approved-ranking`、`branch-keywords`、`shadow-record`、`probe-history`、`extra-misses`、`multilingual-shadow`、`release-record`、`release-history`、`term-versions`、`terminal-search`。
-- 操作员和管理员可用 `branch-sizes`、`heartbeat-node`、`install-label`、`operator-folio`、`labels-removed`、`layout-gaps`、`record-fragment`、`pending-terms`、`bounded-terms`、`shadow-search`、`false-first`、`top-expected`、`live-shadow-gate`、`installed-branch-terms`、`current-panel-publishers`。
+- 三角色均可用 `node-record`、`branch-nodes`、`visible-widths`、`node-cadence`、`display-sizes`、`label-record`、`aisle-labels`、`exact-aisle`、`title-prefix`、`fragment-record`、`label-phrases`、`term-collisions`、`approved-ranking`、`branch-keywords`、`shadow-record`、`probe-history`、`extra-misses`、`multilingual-shadow`、`release-record`、`release-history`、`term-versions`、`terminal-search`、`verification-record`、`verification-dispatch`、`phrase-variants`。
+- 操作员和管理员可用 `branch-sizes`、`heartbeat-node`、`install-label`、`operator-folio`、`labels-removed`、`layout-gaps`、`record-fragment`、`pending-terms`、`bounded-terms`、`shadow-search`、`false-first`、`top-expected`、`live-shadow-gate`、`installed-branch-terms`、`current-panel-publishers`、`open-verification`、`verification-gate`。
 - 管理员专用 `claim-node`、`suspended-nodes`、`suspend-node`、`archive-label`、`approve-term`、`retire-term`、`outdated-run`、`publish-term`、`node-rollback-alerts`。
 
 [值班交接](docs/shift.md)列出工作流、业务规则和故障分支。实例数据放在 `fixtures/day.json`，业务处理位于 `domain/`，`runtime/` 提供本地 HTTP、授权、审计与 SQLite WAL，`tests/` 包含回归测试。

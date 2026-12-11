@@ -5,7 +5,7 @@ import json
 import sqlite3
 
 from runtime import auth, storage
-from runtime.errors import BusinessError
+from runtime.errors import BusinessError, VerificationBlocked
 
 
 def operations():
@@ -38,24 +38,33 @@ def invoke(command, body, role, path=None, request_key=None):
     # Authorization-sensitive reads must see the currently committed policy.
     if command in getattr(domain, "NO_REPLAY", ()):
         request_key = None
-    with storage.transaction(path) as conn:
-        if request_key:
-            old = conn.execute(
-                "SELECT request_digest,result FROM service_replies WHERE operation=? AND role=? AND request_key=?",
-                (command, role, request_key),
-            ).fetchone()
-            if old:
-                if old["request_digest"] != checksum:
-                    raise BusinessError("Idempotency key was used with a different body")
-                return json.loads(old["result"])
-        outcome = json.loads(canonical(handler(conn, body, role)))
-        conn.execute("INSERT INTO service_events(operation,role) VALUES(?,?)", (command, role))
-        if request_key:
-            conn.execute(
-                "INSERT INTO service_replies VALUES(?,?,?,?,?)",
-                (command, role, request_key, checksum, canonical(outcome)),
+    try:
+        with storage.transaction(path) as conn:
+            if request_key:
+                old = conn.execute(
+                    "SELECT request_digest,result FROM service_replies WHERE operation=? AND role=? AND request_key=?",
+                    (command, role, request_key),
+                ).fetchone()
+                if old:
+                    if old["request_digest"] != checksum:
+                        raise BusinessError("Idempotency key was used with a different body")
+                    return json.loads(old["result"])
+            outcome = json.loads(canonical(handler(conn, body, role)))
+            conn.execute("INSERT INTO service_events(operation,role) VALUES(?,?)", (command, role))
+            if request_key:
+                conn.execute(
+                    "INSERT INTO service_replies VALUES(?,?,?,?,?)",
+                    (command, role, request_key, checksum, canonical(outcome)),
+                )
+            return outcome
+    except VerificationBlocked as blocked:
+        # 发布事务已回滚；停发缘由落到独立事务，原单回查仍可见。
+        with storage.transaction(path) as audit:
+            audit.execute(
+                "UPDATE verification_orders SET state='blocked', block_reason=? WHERE verification=?",
+                (blocked.reason, blocked.verification),
             )
-        return outcome
+        raise
 
 
 def list_for(role):

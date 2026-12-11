@@ -1,5 +1,5 @@
 """业务命令和角色边界。"""
-from domain import node, label, fragment, shadow, release
+from domain import node, label, fragment, shadow, release, verification
 
 OPERATIONS = {
     'claim-node': (node.claim_node, ('admin',)),
@@ -48,6 +48,11 @@ OPERATIONS = {
     'installed-branch-terms': (release.installed_branch_terms, ('operator', 'admin')),
     'current-panel-publishers': (release.current_panel_publishers, ('operator', 'admin')),
     'terminal-search': (release.terminal_search, ('viewer', 'operator', 'admin')),
+    'open-verification': (verification.open_verification, ('operator', 'admin')),
+    'verification-record': (verification.verification_record, ('viewer', 'operator', 'admin')),
+    'verification-dispatch': (verification.verification_dispatch, ('viewer', 'operator', 'admin')),
+    'verification-gate': (verification.verification_gate, ('operator', 'admin')),
+    'phrase-variants': (verification.phrase_variants, ('viewer', 'operator', 'admin')),
 }
 
 # Business decisions must be recomputed against current revisions and controls.

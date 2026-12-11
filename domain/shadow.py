@@ -18,8 +18,8 @@ def shadow_search(conn, body, role):
     verdict='hit' if target==actual else 'wrong' if actual else 'empty'
 
     row_id = conn.execute(
-        'INSERT INTO shadow_runs (probe, node, query_term, language, target, variant) VALUES (?, ?, ?, ?, ?, ?)',
-        (probe, node, query_term, language, target, variant,),
+        'INSERT INTO shadow_runs (probe, node, query_term, query_key, language, target, variant) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        (probe, node, query_term, query_term.casefold(), language, target, variant,),
     ).lastrowid
     conn.execute('UPDATE shadow_runs SET verdict=?,actual=?,node_epoch=?,term_version=?,label_version=? WHERE probe=?',(verdict,actual,association['epoch'],association['version'],association['label_version'],probe))
     recorded = one(

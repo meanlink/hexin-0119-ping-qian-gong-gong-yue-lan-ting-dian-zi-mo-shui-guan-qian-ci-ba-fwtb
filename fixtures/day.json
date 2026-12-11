@@ -52,9 +52,54 @@
         "target": "lab2",
         "variant": "map-202"
       }
+    ],
+    [
+      "open-verification",
+      "operator",
+      {
+        "verification": "verify-1",
+        "node": "bay-a",
+        "target": "lab2",
+        "fragment": "map-202",
+        "phrase_a": "magnified print",
+        "purpose_a": "large print readers asking for magnified print",
+        "phrase_b": "magnified atlas",
+        "purpose_b": "low vision readers locating the magnified atlas"
+      }
     ]
   ],
   "scenario": [
+    [
+      "01-dispatch",
+      "verification-dispatch",
+      "viewer",
+      {
+        "verification": "verify-1"
+      },
+      200,
+      {
+        "chosen": "b",
+        "chosen_phrase": "magnified atlas",
+        "state": "open"
+      }
+    ],
+    [
+      "01b-replay",
+      "shadow-search",
+      "operator",
+      {
+        "probe": "Q2",
+        "node": "bay-a",
+        "query_term": "magnified atlas",
+        "language": "en",
+        "target": "lab2",
+        "variant": "map-202"
+      },
+      200,
+      {
+        "probe": "Q2"
+      }
+    ],
     [
       "02-shadow",
       "live-shadow-gate",
@@ -69,6 +114,19 @@
       }
     ],
     [
+      "02b-gate",
+      "verification-gate",
+      "operator",
+      {
+        "verification": "verify-1"
+      },
+      200,
+      {
+        "passed": true,
+        "chosen_phrase": "magnified atlas"
+      }
+    ],
+    [
       "03-publish",
       "publish-term",
       "admin",
@@ -78,10 +136,24 @@
         "fragment": "map-202",
         "epoch": 1,
         "label_version": 1,
-        "fragment_version": 2
+        "fragment_version": 2,
+        "verification": "verify-1"
       },
       200,
       {
+        "release": "release-1"
+      }
+    ],
+    [
+      "03b-released",
+      "verification-record",
+      "viewer",
+      {
+        "verification": "verify-1"
+      },
+      200,
+      {
+        "state": "released",
         "release": "release-1"
       }
     ],
