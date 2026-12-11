@@ -1,0 +1,133 @@
+{
+  "intake": [
+    [
+      "claim-node",
+      "admin",
+      {
+        "node": "bay-a",
+        "branch": "east",
+        "res_h": 200,
+        "res_w": 440,
+        "heartbeat": 100
+      }
+    ],
+    [
+      "install-label",
+      "operator",
+      {
+        "label": "lab2",
+        "node": "bay-a",
+        "title": "Large Print",
+        "aisle": "A-1",
+        "width": 100
+      }
+    ],
+    [
+      "record-fragment",
+      "operator",
+      {
+        "fragment": "map-202",
+        "label": "lab2",
+        "term": "magnified",
+        "language": "en",
+        "priority": 5
+      }
+    ],
+    [
+      "approve-term",
+      "admin",
+      {
+        "fragment": "map-202",
+        "revision": 1
+      }
+    ],
+    [
+      "shadow-search",
+      "operator",
+      {
+        "probe": "Q1",
+        "node": "bay-a",
+        "query_term": "magnified",
+        "language": "en",
+        "target": "lab2",
+        "variant": "map-202"
+      }
+    ]
+  ],
+  "scenario": [
+    [
+      "02-shadow",
+      "live-shadow-gate",
+      "operator",
+      {
+        "node": "bay-a",
+        "fragment": "map-202"
+      },
+      200,
+      {
+        "passed": true
+      }
+    ],
+    [
+      "03-publish",
+      "publish-term",
+      "admin",
+      {
+        "release": "release-1",
+        "node": "bay-a",
+        "fragment": "map-202",
+        "epoch": 1,
+        "label_version": 1,
+        "fragment_version": 2
+      },
+      200,
+      {
+        "release": "release-1"
+      }
+    ],
+    [
+      "lookup",
+      "terminal-search",
+      "viewer",
+      {
+        "node": "bay-a",
+        "term": "magnified",
+        "language": "en",
+        "at": 105
+      },
+      200,
+      {
+        "mode": "keyword"
+      }
+    ],
+    [
+      "04-retire",
+      "retire-term",
+      "admin",
+      {
+        "fragment": "map-202",
+        "revision": 2
+      },
+      200,
+      {
+        "version": 3
+      }
+    ],
+    [
+      "05-map-fallback",
+      "terminal-search",
+      "viewer",
+      {
+        "node": "bay-a",
+        "term": "magnified",
+        "language": "en",
+        "at": 110
+      },
+      200,
+      {
+        "mode": "aisle_map",
+        "reason": "term_unpublished"
+      }
+    ]
+  ]
+}
